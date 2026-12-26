@@ -129,6 +129,24 @@ p { margin: 0 0 1em; }
 .promo-over [data-promo] { display: none !important; }
 .promo-over [data-promo-after] { display: block; }
 
+/* ---------- holiday closure notice ----------
+   [data-closure] shows only while html.closure-on is set (window.CLOSURE in <head>). */
+[data-closure] { display: none; }
+.closure-on { --banner: 40px; }
+.closure-on .closure-bar {
+  display: flex; align-items: center; justify-content: center; gap: .8rem; height: var(--banner); padding: 0 .75rem;
+  background: var(--tomato); color: var(--cream); border-bottom: 3px solid var(--ink);
+  font: 700 .95rem/1 var(--font-body); white-space: nowrap;
+}
+.closure-bar b { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; letter-spacing: .06em; }
+.closure-bar:focus-visible { outline: 3px solid var(--mustard); outline-offset: -6px; }
+.closure-on .closure-note { display: block; max-width: 30rem; padding: .8rem 1rem; border-radius: 12px; background: var(--mustard); color: var(--ink); }
+@media (max-width: 600px) {
+  .closure-bar__more { display: none; }
+  .closure-on .closure-bar { font-size: .85rem; }
+  .closure-bar b { font-size: 1.25rem; }
+}
+
 /* top banner: scrolling marquee, tap for details */
 .soon-banner {
   display: block; width: 100%; height: var(--banner); padding: 0; margin: 0; cursor: pointer;

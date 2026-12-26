@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261118" />
+  <link rel="stylesheet" href="styles.css?v=20261226" />
   <script>
     /* Grand opening promo window (Melbourne time, AEDT = UTC+11). Everything marked data-promo hides itself
        after `end`. Preview a phase with ?promo=soon, ?promo=live or ?promo=over */
@@ -26,6 +26,14 @@
       };
       if (p.now() >= Date.parse(p.end)) document.documentElement.classList.add("promo-over");
     })(window.PROMO);
+
+    /* Holiday closure (Melbourne time, AEDT = UTC+11). Everything marked data-closure shows until `end`, then
+       hides itself. Preview with ?closure=on or ?closure=off */
+    window.CLOSURE = { end: "2027-01-04T00:00:00+11:00" };
+    (function (c) {
+      var f = (location.search.match(/[?&]closure=(on|off)/) || [])[1];
+      if (f ? f === "on" : Date.now() < Date.parse(c.end)) document.documentElement.classList.add("closure-on");
+    })(window.CLOSURE);
   </script>
 </head>
 <body>
@@ -36,6 +44,8 @@
     <button type="button" class="soon-banner" data-promo data-promo-open aria-label="Grand opening Sunday 22 November: 20% to 50% off, 11:00am till close while stocks last. Show details.">
       <span class="promo-strip" aria-hidden="true"><span class="promo-strip__group"><b>🎉 Grand opening</b><span>Sunday 22 Nov</span><span class="promo-strip__deal">20% to 50% OFF</span><span>11:00am till close · while stocks last</span><span class="promo-strip__count" data-promo-short>Starts soon</span></span><span class="promo-strip__group"><b>🎉 Grand opening</b><span>Sunday 22 Nov</span><span class="promo-strip__deal">20% to 50% OFF</span><span>11:00am till close · while stocks last</span><span class="promo-strip__count" data-promo-short>Starts soon</span></span><span class="promo-strip__group"><b>🎉 Grand opening</b><span>Sunday 22 Nov</span><span class="promo-strip__deal">20% to 50% OFF</span><span>11:00am till close · while stocks last</span><span class="promo-strip__count" data-promo-short>Starts soon</span></span><span class="promo-strip__group"><b>🎉 Grand opening</b><span>Sunday 22 Nov</span><span class="promo-strip__deal">20% to 50% OFF</span><span>11:00am till close · while stocks last</span><span class="promo-strip__count" data-promo-short>Starts soon</span></span></span>
     </button>
+    <!-- New Year closure notice: hides itself from Monday 4 Jan 2027 (see window.CLOSURE in <head>) -->
+    <a href="#visit" class="closure-bar" data-closure><b>Closed 28 Dec – 3 Jan</b><span>Back Mon 4 Jan<span class="closure-bar__more">uary, 10am. Happy New Year!</span></span></a>
     <div class="nav__inner">
       <a href="#top" class="brand" aria-label="Clyde Kebab & Grill home">
         <img src="logo.png" alt="Clyde Kebab & Grill" class="brand__logo" style="height: 50px; width: auto;" />
@@ -303,6 +313,7 @@
           </address>
           <a href="tel:+61359170677" class="visit__phone">(03) 5917 0677</a>
 
+          <p class="closure-note" data-closure><strong>New Year break:</strong> closed Monday 28 December to Sunday 3 January. We're back Monday 4 January at 10:00am.</p>
           <table class="hours">
             <tr><td>Mon – Thu</td><td>10:00am – 10:00pm</td></tr>
             <tr><td>Fri – Sat</td><td>10:00am – 10:00pm</td></tr>
